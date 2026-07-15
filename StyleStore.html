@@ -7,46 +7,217 @@
     <title>StyleStore</title>
 
     <style>
+        :root {
+            --bg0: #07070a;
+            --bg1: #0f1020;
+            --card: rgba(255, 255, 255, 0.06);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --text: rgba(255, 255, 255, 0.92);
+            --muted: rgba(255, 255, 255, 0.72);
+            --accent1: #ff5ea8;
+            --accent2: #7c5cff;
+            --accent3: #2de2e6;
+            --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+            --radius-xl: 28px;
+            --radius-lg: 18px;
+            --radius-md: 14px;
+            --ring: 0 0 0 4px rgba(124, 92, 255, 0.25);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(900px 420px at 15% 15%, rgba(255, 94, 168, 0.25), transparent 55%),
+                radial-gradient(800px 420px at 85% 25%, rgba(124, 92, 255, 0.25), transparent 55%),
+                linear-gradient(180deg, var(--bg0), var(--bg1));
+            color: var(--text);
+            overflow-x: hidden;
         }
 
         header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
             display: flex;
             justify-content: space-between;
-            padding: 15px 8%;
-            background: #111;
-            color: #fff;
+            align-items: center;
+            padding: 14px 8%;
+            background: rgba(10, 10, 18, 0.55);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        header h2 {
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            align-items: center;
         }
 
         nav a {
-            margin-left: 20px;
-            color: #fff;
+            position: relative;
+            color: var(--text);
             text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+            outline: none;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 6px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 260ms ease;
+            border-radius: 999px;
+            opacity: 0.9;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-1px);
+        }
+
+        nav a:hover::after {
+            transform: scaleX(1);
+        }
+
+        nav a:focus-visible {
+            box-shadow: var(--ring);
         }
 
         .hero {
-            height: 100vh;
+            min-height: calc(100vh - 64px);
             display: flex;
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            background: linear-gradient(to right, #ff758c, #ff7eb3);
-            color: #fff;
+            padding: 64px 8%;
+            background:
+                radial-gradient(700px 360px at 25% 30%, rgba(255, 94, 168, 0.40), transparent 55%),
+                radial-gradient(680px 340px at 80% 35%, rgba(124, 92, 255, 0.40), transparent 55%),
+                linear-gradient(135deg, rgba(255, 94, 168, 0.35), rgba(124, 92, 255, 0.30));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: -40px;
+            background:
+                repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 10px);
+            opacity: 0.08;
+            pointer-events: none;
+            transform: rotate(-2deg);
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 4vw, 56px);
+            line-height: 1.05;
+            letter-spacing: -0.6px;
+            font-weight: 900;
+            text-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+            position: relative;
+        }
+
+        .hero p {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: clamp(14px, 1.5vw, 18px);
+            position: relative;
         }
 
         .btn {
-            margin-top: 15px;
-            padding: 10px 20px;
-            border: none;
-            background: #fff;
-            color: #333;
+            margin-top: 20px;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 999px;
             cursor: pointer;
-            border-radius: 50px;
+            color: white;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            background: linear-gradient(90deg, rgba(255, 94, 168, 1), rgba(124, 92, 255, 1), rgba(45, 226, 230, 1));
+            box-shadow:
+                0 14px 40px rgba(124, 92, 255, 0.25),
+                0 10px 30px rgba(255, 94, 168, 0.18);
+            transform: translateY(0);
+            transition: transform 160ms ease, filter 200ms ease;
+            overflow: hidden;
+            user-select: none;
+            outline: none;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            background:
+                radial-gradient(300px 120px at var(--x, 30%) var(--y, 30%), rgba(255, 255, 255, 0.55), transparent 60%),
+                linear-gradient(90deg, rgba(255,255,255,0.20), rgba(255,255,255,0));
+            opacity: 0;
+            transition: opacity 220ms ease;
+            pointer-events: none;
+        }
+
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: -30%;
+            left: -30%;
+            width: 60%;
+            height: 160%;
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateX(-130%) rotate(18deg);
+            transition: transform 620ms ease;
+            border-radius: 999px;
+            pointer-events: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: saturate(1.05);
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn:hover::after {
+            transform: translateX(260%) rotate(18deg);
+        }
+
+        .btn:active {
+            transform: translateY(0px) scale(0.99);
+        }
+
+        .btn:focus-visible {
+            box-shadow: var(--ring), 0 14px 40px rgba(124, 92, 255, 0.25);
         }
 
         .section {
@@ -54,26 +225,137 @@
             display: none;
         }
 
+        .section.show {
+            display: block;
+            animation: sectionIn 420ms ease both;
+        }
+
+        @keyframes sectionIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section.leaving {
+            display: block;
+            animation: sectionOut 260ms ease both;
+        }
+
+        @keyframes sectionOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+        }
+
         .products {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .section h2 {
+            font-size: clamp(22px, 2.2vw, 30px);
+            letter-spacing: -0.4px;
+            font-weight: 900;
         }
 
         .card {
-            border: 1px solid #ddd;
-            padding: 10px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.045));
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 14px;
             text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+            transform: translateY(0);
+            transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 360px;
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            background:
+                radial-gradient(300px 180px at 30% 0%, rgba(255, 94, 168, 0.22), transparent 55%),
+                radial-gradient(300px 180px at 70% 0%, rgba(124, 92, 255, 0.18), transparent 55%);
+            opacity: 0;
+            transition: opacity 250ms ease;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 255, 255, 0.20);
+            box-shadow: var(--shadow);
+        }
+
+        .card:hover::after {
+            opacity: 1;
         }
 
         .card img {
             width: 100%;
-            height: 200px;
+            height: 210px;
             object-fit: cover;
+            border-radius: 14px;
+            transition: transform 520ms ease;
+            transform: scale(1);
+            filter: saturate(1.02) contrast(1.02);
         }
 
-        .show {
-            display: block
+        .card:hover img {
+            transform: scale(1.06);
+        }
+
+        .card h3 {
+            margin-top: 12px;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: -0.2px;
+        }
+
+        .price {
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.94);
+            position: relative;
+        }
+
+        .price::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(255, 94, 168, 0.75), rgba(124, 92, 255, 0.75), rgba(45, 226, 230, 0.75));
+            opacity: 0.18;
+            z-index: -1;
+        }
+
+        @media (max-width: 520px) {
+            header { padding: 14px 6%; }
+            nav { gap: 10px; }
+            nav a { padding: 8px 8px; }
+            .section { padding: 50px 6%; }
         }
     </style>
 </head>
@@ -92,7 +374,7 @@
     <section class="hero" id="home">
         <h1>Shop Fashion & Makeup</h1>
         <p>Trendy styles just for you</p>
-        <button border-radius="5px" class="btn" onclick="showProducts()">Shop Now</button>
+        <button class="btn" id="shopNowBtn" type="button" onclick="showProducts(event)">Shop Now</button>
     </section>
 
     <!-- PRODUCTS -->
@@ -129,15 +411,41 @@
     </section>
 
     <script>
-        function showProducts() {
-            document.getElementById('home').style.display = 'none';
-            document.getElementById('products').classList.add('show');
+        const homeSection = document.getElementById('home');
+        const productsSection = document.getElementById('products');
+
+        function showProducts(e) {
+            if (e) e.preventDefault();
+
+            // If already visible, do nothing
+            if (productsSection.classList.contains('show') && homeSection.style.display !== 'none') return;
+
+            homeSection.style.display = 'none';
+            productsSection.classList.remove('leaving');
+            productsSection.classList.add('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function showHome() {
-            document.getElementById('home').style.display = 'flex';
-            document.getElementById('products').classList.remove('show');
+        function showHome(e) {
+            if (e) e.preventDefault();
+
+            productsSection.classList.remove('show');
+            productsSection.classList.add('leaving');
+            homeSection.style.display = 'flex';
+
+            // Cleanup leaving state after animation
+            window.setTimeout(() => {
+                productsSection.classList.remove('leaving');
+            }, 260);
         }
+
+        // Make sure hero-to-shop buttons can use keyboard focus nicely
+        window.addEventListener('DOMContentLoaded', () => {
+            // Ensure initial state: home visible, products hidden
+            homeSection.style.display = 'flex';
+            productsSection.classList.remove('show');
+            productsSection.classList.remove('leaving');
+        });
     </script>
 
 </body>
